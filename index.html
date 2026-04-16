@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本のIT人材需給ギャップ｜外資コンサル採用担当者が知るべき5つの仮説</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f7f5f0;
+    --accent: #c8402a;
+    --accent2: #1a3a6b;
+    --muted: #6b6560;
+    --border: #d8d4cc;
+    --highlight: #f0e8d0;
+    --serif: 'Noto Serif JP', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px);
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; position: relative; }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--accent); opacity: .4; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero-lead {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(247,245,240,.7);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; color: rgba(247,245,240,.45);
+    letter-spacing: .06em;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── PULL QUOTE ── */
+  .pull {
+    border-left: 3px solid var(--accent);
+    background: var(--highlight);
+    padding: 20px 24px;
+    margin: 40px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pull p {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .pull cite {
+    display: block; margin-top: 8px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); font-style: normal; letter-spacing: .06em;
+  }
+
+  /* ── SECTION HEADING ── */
+  .sec-heading {
+    margin: 64px 0 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    padding-top: 6px;
+    flex-shrink: 0;
+    letter-spacing: .08em;
+  }
+  .sec-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+
+  /* ── BODY TEXT ── */
+  .prose { margin-bottom: 20px; color: #2a2826; font-size: 15px; line-height: 1.9; }
+  .prose strong { font-weight: 700; color: var(--ink); }
+
+  /* ── STAT VISUAL ── */
+  .stat-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 32px;
+    border-radius: 6px;
+    margin: 48px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .stat-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(247,245,240,.65);
+    font-weight: 300;
+  }
+
+  /* ── HYPOTHESIS CARD ── */
+  .hypo-list { margin: 32px 0; display: flex; flex-direction: column; gap: 16px; }
+  .hypo-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .hypo-card-header {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+  }
+  .hypo-num-box {
+    background: var(--accent2);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 8px;
+    font-family: var(--mono);
+  }
+  .hypo-num-label { font-size: 9px; letter-spacing: .1em; opacity: .6; }
+  .hypo-num-val { font-size: 22px; font-weight: 700; line-height: 1; }
+  .hypo-title-box { padding: 18px 20px; }
+  .hypo-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .hypo-title-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .hypo-body {
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--border);
+    background: #fafaf8;
+  }
+  .hypo-data {
+    display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .data-chip {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 5px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+  }
+  .data-chip strong { color: var(--accent); font-size: 14px; }
+  .hypo-insight {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+  }
+
+  /* ── GAP VISUAL ── */
+  .gap-visual {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin: 40px 0;
+  }
+  .gap-label-row {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); margin-bottom: 8px; letter-spacing: .06em;
+  }
+  .gap-bar-wrap { margin-bottom: 20px; }
+  .gap-bar-title {
+    font-size: 13px; font-weight: 500; color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .gap-bar-track {
+    background: #eae8e2; border-radius: 2px; height: 10px;
+    position: relative; overflow: visible;
+  }
+  .gap-bar-demand {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 2px; background: var(--accent2);
+    transition: width .8s ease;
+  }
+  .gap-bar-supply {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 2px;
+    background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 3px, transparent 3px, transparent 7px);
+    transition: width .8s ease;
+  }
+  .gap-legend {
+    display: flex; gap: 16px; margin-top: 16px;
+    font-size: 12px; color: var(--muted);
+  }
+  .legend-dot {
+    display: inline-block; width: 12px; height: 12px;
+    border-radius: 2px; margin-right: 5px; vertical-align: middle;
+  }
+
+  /* ── STRATEGY GRID ── */
+  .strategy-section {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 64px -24px;
+    padding: 56px 24px;
+  }
+  .strategy-inner { max-width: 760px; margin: 0 auto; }
+  .strategy-eyebrow {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .14em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .strategy-h2 {
+    font-family: var(--serif); font-size: clamp(20px, 3.5vw, 30px);
+    font-weight: 900; margin-bottom: 36px; line-height: 1.3;
+  }
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 4px; overflow: hidden;
+  }
+  .strategy-cell {
+    background: #181614;
+    padding: 24px;
+  }
+  .strategy-cell-num {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .strategy-cell-title {
+    font-family: var(--serif); font-size: 15px;
+    font-weight: 700; margin-bottom: 10px;
+    color: var(--paper);
+  }
+  .strategy-cell-body {
+    font-size: 13px; color: rgba(247,245,240,.6);
+    line-height: 1.75;
+  }
+  .strategy-cell-body strong { color: rgba(247,245,240,.9); }
+
+  /* ── INTERVIEW Qs ── */
+  .interview-section { margin: 48px 0; }
+  .iq-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: start;
+  }
+  .iq-icon {
+    width: 40px; height: 40px;
+    background: var(--accent2);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .iq-body {}
+  .iq-q {
+    font-family: var(--serif); font-size: 15px;
+    font-weight: 700; line-height: 1.55; margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .iq-intent {
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px 36px;
+    margin: 48px 0;
+  }
+  .conclusion h3 {
+    font-family: var(--serif);
+    font-size: 20px; font-weight: 900;
+    margin-bottom: 16px; color: var(--ink);
+  }
+  .conclusion p { font-size: 14px; line-height: 1.85; color: #3a3632; }
+
+  /* ── TAG FOOTER ── */
+  .tag-row { margin: 48px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .06em;
+    border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 2px;
+    color: var(--muted);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 600px) {
+    .stat-band { grid-template-columns: 1fr; gap: 24px; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .gap-label-row { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">IPA 2024年度調査 分析レポート</div>
+    <h1>日本のIT人材需給ギャップ<br><em>外資コンサルが今すぐ動くべき</em><br>5つの仮説</h1>
+    <p class="hero-lead">
+      1,454名のデジタル人材・1,535社の企業調査をもとに、上流スキル人材の採用戦略を解説。「ビジネスアーキテクト」「データサイエンティスト」が大幅に不足する日本市場で、外資系企業はどう動くべきか。
+    </p>
+    <div class="hero-meta">
+      <span>出典：IPA「デジタル時代のスキル変革等に関する調査」2024年度</span>
+      <span>約3,200字</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="container">
+  <div class="sec-heading">
+    <span class="sec-num">00</span>
+    <h2>なぜ今、この問いが重要なのか</h2>
+  </div>
+
+  <p class="prose">
+    2025年8月、IPAが公開した「デジタル時代のスキル変革等に関する調査（2024年度）」は、日本のIT人材市場の構造的問題を改めて浮き彫りにした。DXを全社的に推進している企業でさえ、<strong>必要なスキルを定義できているのは3割未満</strong>。しかし企業の64%が「戦略立案・マネジメントスキル」を今後最重視すると回答している。
+  </p>
+
+  <div class="pull">
+    <p>「需要は急拡大しているのに、供給側の構造は変わっていない。このギャップは外資コンサルにとって、最大の採用機会である。」</p>
+    <cite>IPA調査データより筆者分析</cite>
+  </div>
+
+  <p class="prose">
+    本稿では、調査データから導出した5つの仮説と、それに基づく具体的な採用戦略を提示する。特に「ビジネスアーキテクト」「データサイエンティスト」という上流スキル人材をターゲットとした採用担当者に向けた実践的な内容だ。
+  </p>
+
+  <!-- STAT BAND -->
+  <div class="stat-band">
+    <div class="stat-item">
+      <span class="stat-num">64%</span>
+      <p class="stat-desc">企業が「戦略立案・マネジメントスキル」を今後最重視（IPA 2024）</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">~50%</span>
+      <p class="stat-desc">ビジネスアーキテクト・データサイエンティストが「大幅不足」と回答した企業の割合</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">17%</span>
+      <p class="stat-desc">デジタル人材のうち「自律的に学ぶことが習慣化できている」層の割合</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- HYPOTHESES -->
+  <div class="sec-heading">
+    <span class="sec-num">01</span>
+    <h2>5つの仮説：市場の構造を読み解く</h2>
+  </div>
+
+  <p class="prose">
+    調査データを多角的に読み解くと、日本のIT人材需給ギャップを説明する5つの仮説が浮かび上がる。
+  </p>
+
+  <div class="hypo-list">
+
+    <div class="hypo-card">
+      <div class="hypo-card-header">
+        <div class="hypo-num-box">
+          <span class="hypo-num-label">H</span>
+          <span class="hypo-num-val">1</span>
+        </div>
+        <div class="hypo-title-box">
+          <p class="hypo-tag">SUPPLY · STRUCTURAL</p>
+          <p class="hypo-title-text">上流スキル（戦略・AI）の供給不足は構造的であり、短期解消は見込めない</p>
+        </div>
+      </div>
+      <div class="hypo-body">
+        <div class="hypo-data">
+          <span class="data-chip">需要：<strong>64%</strong> が戦略スキルを最重視</span>
+          <span class="data-chip">不足：<strong>50%</strong> 超がBizArch/DS大幅不足</span>
+          <span class="data-chip">定義：スキル定義企業 <strong>3割未満</strong></span>
+        </div>
+        <p class="hypo-insight">AIが実装業務を代替し始めた今、人間の競争優位は「戦略判断」にシフトしている。しかし日本企業の大半はそのスキルを定義することすらできていない。外資企業が職種を明確に定義し報酬を設計できることは、それだけで強力な差別化になる。</p>
+      </div>
+    </div>
+
+    <div class="hypo-card">
+      <div class="hypo-card-header">
+        <div class="hypo-num-box">
+          <span class="hypo-num-val">2</span>
+        </div>
+        <div class="hypo-title-box">
+          <p class="hypo-tag">INDIVIDUAL · HABIT</p>
+          <p class="hypo-title-text">「自律的に学べる人材」は全体の2割未満に限られる希少層である</p>
+        </div>
+      </div>
+      <div class="hypo-body">
+        <div class="hypo-data">
+          <span class="data-chip">習慣化層：全体の <strong>約17%</strong></span>
+          <span class="data-chip">この層の <strong>90%</strong> が市場位置を把握</span>
+          <span class="data-chip"><strong>41%</strong> がスキル把握＋業務活用を両立</span>
+        </div>
+        <p class="hypo-insight">習慣化できている人は「スキル評価→業務実践→外部発信」のループを持つ。このループを持つ候補者の見極めが採用品質の鍵だ。ポートフォリオ・登壇・記事発信の有無が最も信頼性の高い識別指標になる。</p>
+      </div>
+    </div>
+
+    <div class="hypo-card">
+      <div class="hypo-card-header">
+        <div class="hypo-num-box">
+          <span class="hypo-num-val">3</span>
+        </div>
+        <div class="hypo-title-box">
+          <p class="hypo-tag">INDIVIDUAL · CAREER</p>
+          <p class="hypo-title-text">キャリアアップ志向層は急増しているが、転職行動への転換率は低い</p>
+        </div>
+      </div>
+      <div class="hypo-body">
+        <div class="hypo-data">
+          <span class="data-chip">先端IT：<strong>46%</strong> がキャリアアップ志向</span>
+          <span class="data-chip">3年で <strong>+18pt</strong> 増加</span>
+          <span class="data-chip">転職積極層はわずか <strong>4.8%</strong></span>
+        </div>
+        <p class="hypo-insight">「転職したい」ではなく「もっと上を目指したい」という潜在層が最大のターゲットプールだ。エージェント経由では届かない。彼らにはカジュアル面談・コミュニティ接点・スカウトメッセージが有効な接触手段になる。</p>
+      </div>
+    </div>
+
+    <div class="hypo-card">
+      <div class="hypo-card-header">
+        <div class="hypo-num-box">
+          <span class="hypo-num-val">4</span>
+        </div>
+        <div class="hypo-title-box">
+          <p class="hypo-tag">COMPANY SIZE · GAP</p>
+          <p class="hypo-title-text">中小企業出身のIT人材には、スキルを持ちながら評価されていない埋もれ層がいる</p>
+        </div>
+      </div>
+      <div class="hypo-body">
+        <div class="hypo-data">
+          <span class="data-chip">300名以下の <strong>62%</strong> がキャリアサポート未実施</span>
+          <span class="data-chip"><strong>30%</strong> が「キャリアパス不明確」と回答</span>
+        </div>
+        <p class="hypo-insight">「環境の問題」を「能力の問題」と誤評価するのが最大のリスクだ。中小IT企業出身者はキャリア設計の機会を与えられなかっただけで、素養を持つ候補者が多い。出身企業規模ではなくアウトプットとプロセスで評価する基準が必要。</p>
+      </div>
+    </div>
+
+    <div class="hypo-card">
+      <div class="hypo-card-header">
+        <div class="hypo-num-box">
+          <span class="hypo-num-val">5</span>
+        </div>
+        <div class="hypo-title-box">
+          <p class="hypo-tag">POLICY · VISIBILITY</p>
+          <p class="hypo-title-text">政府・資格制度の活用格差が、先端IT／非先端IT間の可視化ギャップを生む</p>
+        </div>
+      </div>
+      <div class="hypo-body">
+        <div class="hypo-data">
+          <span class="data-chip">先端IT：試験認知・活用 <strong>73%</strong></span>
+          <span class="data-chip">非先端IT：わずか <strong>45%</strong>（28pt差）</span>
+          <span class="data-chip">非先端ITの <strong>28%</strong> が資格勉強を最有効と回答</span>
+        </div>
+        <p class="hypo-insight">資格を持つ非先端IT人材は「自発的リスキリング済み」のシグナルだ。ただし資格の有無より「取得後に何をしたか」が本質的な評価軸になる。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- GAP VISUAL -->
+  <div class="sec-heading">
+    <span class="sec-num">02</span>
+    <h2>需給ギャップの実態：職種別に見る</h2>
+  </div>
+
+  <p class="prose">
+    職種別に「需要（企業が求める度合い）」と「供給（市場に存在する人材量）」を比較すると、特にビジネスアーキテクトとデータサイエンティストで需給乖離が顕著だ。
+  </p>
+
+  <div class="gap-visual">
+    <div class="gap-label-row">
+      <span>職種</span>
+      <span>0% ─────────────── 100%</span>
+    </div>
+
+    <div class="gap-bar-wrap">
+      <p class="gap-bar-title">ビジネスアーキテクト</p>
+      <div class="gap-bar-track" style="height:14px">
+        <div class="gap-bar-demand" style="width:68%"></div>
+        <div class="gap-bar-supply" style="width:22%"></div>
+      </div>
+    </div>
+
+    <div class="gap-bar-wrap">
+      <p class="gap-bar-title">データサイエンティスト</p>
+      <div class="gap-bar-track" style="height:14px">
+        <div class="gap-bar-demand" style="width:66%"></div>
+        <div class="gap-bar-supply" style="width:24%"></div>
+      </div>
+    </div>
+
+    <div class="gap-bar-wrap">
+      <p class="gap-bar-title">ソフトウェアエンジニア</p>
+      <div class="gap-bar-track" style="height:14px">
+        <div class="gap-bar-demand" style="width:46%"></div>
+        <div class="gap-bar-supply" style="width:38%"></div>
+      </div>
+    </div>
+
+    <div class="gap-bar-wrap">
+      <p class="gap-bar-title">サイバーセキュリティ</p>
+      <div class="gap-bar-track" style="height:14px">
+        <div class="gap-bar-demand" style="width:44%"></div>
+        <div class="gap-bar-supply" style="width:32%"></div>
+      </div>
+    </div>
+
+    <div class="gap-legend">
+      <span><span class="legend-dot" style="background:#1a3a6b"></span>企業需要（今後重視するスキル）</span>
+      <span><span class="legend-dot" style="background:repeating-linear-gradient(45deg,#c8402a,#c8402a 3px,#f7f5f0 3px,#f7f5f0 7px)"></span>現在の供給水準（推計）</span>
+    </div>
+    <p style="font-size:11px;color:#9a9590;margin-top:12px;font-family:'Space Mono',monospace">出典：IPA「デジタル時代のスキル変革等に関する調査（2024年度）」より筆者作成</p>
+  </div>
+
+</div>
+
+<!-- STRATEGY SECTION -->
+<div class="strategy-section">
+  <div class="strategy-inner">
+    <p class="strategy-eyebrow">採用戦略 — H1の深掘り</p>
+    <h2 class="strategy-h2">上流スキル人材を獲得するための<br>4つの戦略的アクション</h2>
+
+    <div class="strategy-grid">
+      <div class="strategy-cell">
+        <p class="strategy-cell-num">ACTION 01</p>
+        <p class="strategy-cell-title">職種定義を先に固める</p>
+        <p class="strategy-cell-body">採用開始前に「ビジネスアーキテクト」「データサイエンティスト」の社内職種定義・スキル要件・報酬レンジを整備する。<strong>日系企業の3割未満しかできていないこと</strong>を先にやり切るだけで、優秀層へのシグナルになる。</p>
+      </div>
+      <div class="strategy-cell">
+        <p class="strategy-cell-num">ACTION 02</p>
+        <p class="strategy-cell-title">エージェント依存を下げる</p>
+        <p class="strategy-cell-body">上流スキル保有者はエージェント経由では競合他社と完全競合になる。<strong>ダイレクトスカウト・技術コミュニティへの社員登壇・リファラル強化</strong>でエージェント比率を下げることが先手を打つ唯一の方法だ。</p>
+      </div>
+      <div class="strategy-cell">
+        <p class="strategy-cell-num">ACTION 03</p>
+        <p class="strategy-cell-title">「座学スキル」と「実務経験」を峻別する</p>
+        <p class="strategy-cell-body">「戦略経験あり」の候補者の実態が資料作成・サポートどまりのケースが多い。<strong>行動質問とケース問題</strong>で「意思決定への関与度」「三者間調整の主体性」を実証させることが採用品質を左右する。</p>
+      </div>
+      <div class="strategy-cell">
+        <p class="strategy-cell-num">ACTION 04</p>
+        <p class="strategy-cell-title">内定後の解像度を上げる</p>
+        <p class="strategy-cell-body">希少層は複数内定を持ちやすく、外資への漠然とした不安（英語・文化・ジョブ型）が辞退要因になる。内定後に<strong>業務体験・社員面談・具体的なプロジェクトイメージ</strong>を提示し「解像度」を上げることで辞退率を下げる。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERVIEW Qs -->
+<div class="container">
+  <div class="sec-heading">
+    <span class="sec-num">03</span>
+    <h2>即使える：上流スキル人材の面接質問5選</h2>
+  </div>
+
+  <p class="prose">
+    IPAデータで習慣化層の特徴として確認された行動パターン（自己スキル把握・実務活用・外部発信）を引き出す設計にした質問を5つ紹介する。
+  </p>
+
+  <div class="interview-section">
+
+    <div class="iq-item">
+      <div class="iq-icon">Q1</div>
+      <div class="iq-body">
+        <p class="iq-q">「あなたが最も事業インパクトを出した意思決定の場面を教えてください。あなたはその判断にどう関与し、何を根拠に推進しましたか？」</p>
+        <p class="iq-intent">→ 上流関与の深度と「自分ごと化」の度合いを確認する。「支援した」ではなく「決めた」経験があるかが核心。</p>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-icon">Q2</div>
+      <div class="iq-body">
+        <p class="iq-q">「データ分析の結果が、当初の事業仮説を覆したケースはありますか？そのとき何を考え、どう動きましたか？」</p>
+        <p class="iq-intent">→ 分析能力ではなく「不確実性への対応力」と事業判断への接続を見る。コンサル業務の核心に直結。</p>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-icon">Q3</div>
+      <div class="iq-body">
+        <p class="iq-q">「経営層や事業部門と技術チームの意見が対立した場面で、あなたはどう動きましたか？最終的にどう決着しましたか？」</p>
+        <p class="iq-intent">→ 三者間調整の主体性と政治的スキルを測る。「間に入った」ではなく「主導した」かが評価軸。</p>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-icon">Q4</div>
+      <div class="iq-body">
+        <p class="iq-q">「直近6ヶ月で、業務外で学んだことが実務に影響を与えた具体的な例を教えてください。」</p>
+        <p class="iq-intent">→ 「学び→実践→発信」ループの有無を確認。IPA調査で習慣化層の識別に最も有効だと示されている。</p>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-icon">Q5</div>
+      <div class="iq-body">
+        <p class="iq-q">「あなたのスキルセットで、現在の日本の人材市場において最も希少性が高いのはどの部分だと思いますか？」</p>
+        <p class="iq-intent">→ 自己評価の正確さと市場感覚を測る。習慣化層の約90%が市場位置を意識している点が重要なシグナル。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <h3>まとめ：外資コンサルが今すぐ取るべき一手</h3>
+    <p>
+      IPA調査が示す日本のIT人材需給ギャップは、外資コンサルにとって最大の採用機会だ。上流スキル保有者の希少性（先端IT従事者は全体の17.2%）、中小企業出身の埋もれ層、転職潜在層（先端ITの46%がキャリアアップ志向）——これら3つのプールを組み合わせた採用設計が競合優位を生む。<br><br>
+      最初の一手は「職種定義の整備」だ。スキルを定義できているだけで、日本企業の上位3割に入れる。候補者に伝わるキャリアパスと報酬の透明性こそが、エージェントや競合に先んじるための最短距離である。
+    </p>
+  </div>
+
+  <div class="tag-row">
+    <span class="tag">#IT人材</span>
+    <span class="tag">#採用戦略</span>
+    <span class="tag">#DX</span>
+    <span class="tag">#外資コンサル</span>
+    <span class="tag">#データサイエンティスト</span>
+    <span class="tag">#ビジネスアーキテクト</span>
+    <span class="tag">#IPA調査</span>
+    <span class="tag">#人材不足</span>
+    <span class="tag">#キャリア</span>
+  </div>
+
+</div>
+
+</body>
+</html>
